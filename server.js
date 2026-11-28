@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
@@ -8,7 +9,11 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-app.use(express.static('publik'));
+app.use(express.static(path.join(__dirname, 'publik')));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'publik', 'index.html'));
+});
 
 app.get('/api/items', async (req, res) => {
   const { data, error } = await supabase
