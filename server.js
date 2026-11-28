@@ -9,7 +9,7 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-app.use(express.static('public'));
+app.use(express.static('publik'));
 
 app.get('/api/items', async (req, res) => {
   const { data, error } = await supabase
